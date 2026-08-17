@@ -1,0 +1,79 @@
+# config.yaml — StartupRadar Pure Research Bot
+
+# === BRAND / IDENTITY ===
+brand:
+  name: "StartupRadar"
+  tagline: "Discover. Validate. Build."
+  niche: "Problem-first startup opportunity discovery"
+  target_audience: "founders, builders, investors"
+  tone: "sharp, evidence-based, founder-to-founder"
+
+# === LLM MODELS ===
+models:
+  research: "nvidia/nemotron-3-super-120b-a12b"
+  deep_research: "nvidia/nemotron-3-super-120b-a12b"
+  idea_generation: "nvidia/nemotron-3-super-120b-a12b"
+  idea_ranking: "nvidia/nemotron-3-super-120b-a12b"
+  simulation: "nvidia/nemotron-3-super-120b-a12b"
+  # Provider: nvidia (uses NVIDIA_API_KEY from .env)
+  provider: "nvidia"
+
+# === OUTPUT SETTINGS ===
+output:
+  base_dir: "C:/Users/ASUS/startupradar/output"
+  drafts_dir: "output/drafts"
+  assets_dir: "output/assets"
+  logs_dir: "output/logs"
+
+# === SCHEDULE ===
+schedule:
+  # Daily run time (24h) - runs ONLY if laptop is ON (no wake-from-sleep)
+  daily_run_time: "18:50"
+  
+  # Send days (Python weekday: Mon=0, Wed=2, Fri=4, Sun=6)
+  send_days: [0, 2, 4, 6]
+  
+  # Send time for Telegram (24h IST)
+  send_time: "18:00"
+
+# === MARKET FILTERS ===
+market_filters:
+  # Minimum global TAM in USD billions
+  min_tam_usd_billions: 2.0
+  
+  # Maximum acceptable competition score (1-10, lower = less competition)
+  max_competition_score: 6
+  
+  # Minimum problem validation score (1-10)
+  min_problem_score: 7
+  
+  # Geographic focus
+  primary_geography: "Global"
+  secondary_geographies: ["India", "US", "EU", "SEA"]
+  
+  # Sectors of interest
+  sectors: ["SaaS", "AI/ML", "Fintech", "Healthtech", "Edtech", "Climate", "Creator Economy", "B2B Marketplaces", "Developer Tools", "Vertical SaaS"]
+
+# === RESEARCH SETTINGS ===
+research:
+  # Number of problems to discover per daily run
+  problems_per_run: 8
+  
+  # Number of top problems to send to deep research
+  deep_research_candidates: 3
+  
+  # Number of problems to simulate per send day
+  simulation_candidates: 5
+  
+  # Minimum overall simulation score to proceed
+  min_simulation_score: 7.5
+  
+  # Minimum problem validation score in simulation
+  min_simulation_problem_score: 8
+
+# === TELEGRAM ===
+telegram:
+  # Bot token and chat ID from .env
+  # TELEGRAM_BOT_TOKEN
+  # TELEGRAM_CHAT_ID
+  parse_mode: "Markdown"
